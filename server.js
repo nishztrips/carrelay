@@ -40,11 +40,12 @@ server.on('upgrade', (req, sock, head) => {
 });
 
 cam.on('connection', ws => {
+  console.log('CAMERA CONNECTED');
+  ws.on('close', () => console.log('CAMERA DISCONNECTED'));
   ws.on('message', data => {
     viewers.clients.forEach(c => {
       if (c.readyState === 1 && c.bufferedAmount < 200000) c.send(data);
     });
   });
 });
-
 server.listen(process.env.PORT || 3000);
